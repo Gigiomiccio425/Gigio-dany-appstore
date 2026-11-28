@@ -4,7 +4,7 @@ name: GD Magazzino
 tagline: Magazzino hardware e centro di comando del server
 icon: https://gigiomiccio.it/magazzino/icon.png
 category: Utilities
-version: "2.5.0"
+version: "2.6.0"
 port: 8000
 
 description: >-
@@ -25,12 +25,11 @@ gallery:
   - https://i.imgur.com/yyVG0Jb.jpeg
 
 releaseNotes: >-
-  Versione 2.5.0: 209 modelli pronti e riconoscimento della sigla dalla
-  scansione (anche leggendo il testo dell'etichetta); seriale di magazzino e
-  codice di riferimento automatici; fornitori, ordini e riordino; controllo
-  compatibilita' sulle macchine; ammortamento, report, avvisi garanzie; sedi;
-  schede Icecat; stampanti a rotolo; menu per telefono e tablet. I dati
-  esistenti non vengono toccati (solo tabelle e colonne nuove).
+  Versione 2.6.0: dopo una scansione, un testo letto o una ricerca scegli
+  tra i pezzi che hai gia' in magazzino (apri o aggiungine uno uguale) e i
+  modelli del catalogo; catalogo a 306 modelli con schede madri, schede di
+  rete, ventole, case, periferiche e cavi in varie lunghezze; vista da
+  telefono rifatta (elenco a schede compatte, filtri a scomparsa).
 
 dependencies: []
 
