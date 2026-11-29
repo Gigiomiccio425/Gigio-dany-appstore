@@ -23,7 +23,7 @@ environment:
       49160-49200/udp.
 category: files
 name: Nimbus
-version: "1.3.4"
+version: "1.3.5"
 tagline: File, chat, chiamate e condivisione rapida sul tuo server
 description: >-
   Nimbus è uno spazio personale self-hosted: file cifrati a riposo, chat con
