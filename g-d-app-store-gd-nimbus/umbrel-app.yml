@@ -23,18 +23,19 @@ environment:
       49160-49200/udp.
 category: files
 name: Nimbus
-version: "1.4.0"
+version: "1.5.0"
 tagline: File, chat, chiamate e condivisione rapida sul tuo server
 description: >-
   Nimbus è uno spazio personale self-hosted: file cifrati a riposo, chat con
   cronologia, chiamate audio/video WebRTC e condivisione rapida in stile
   AirDrop. Nessun servizio cloud, nessuna telemetria, nessuna CDN.
 releaseNotes: |-
-  Dopo «Autorizza» il browser torna finalmente al client MCP: Chrome e Safari
-  applicano la form-action della pagina di consenso al POST e ai redirect che
-  ne seguono, e con la sola 'self' annullavano l’invio del form stesso. La
-  pagina di consenso dichiara ora anche l’indirizzo di ritorno registrato dal
-  client, quindi il codice di autorizzazione arriva a ChatGPT.
+  La Bacheca ora è personale e separata dai Progetti: ogni utente ha le proprie
+  bacheche, mentre quelle dei progetti restano nei rispettivi progetti con un
+  percorso dedicato. Schede, checklist, scadenze, allegati e commenti restano
+  disponibili; etichette, assegnatari e chat sono riservati ai progetti. La
+  migrazione automatica dello schema alla v9 crea il workspace personale senza
+  spostare le bacheche esistenti.
 developer: danyx67800
 website: https://github.com/danyx67800/nimbus
 dependencies: []
