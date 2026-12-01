@@ -24,7 +24,7 @@ disinstallano come tutte le altre.
 | App | Cosa fa | Porta | Versione |
 |---|---|---|---|
 | **[FraBot](g-d-app-store-gd-frabot/)** | Bot Discord con ticket, mini giochi e annunci Twitch, configurato da un pannello web | 8417 | `1.0.2` |
-| **[Nimbus](g-d-app-store-gd-nimbus/)** | File cifrati, chat, chiamate WebRTC, condivisione rapida stile AirDrop e bacheche personali e condivise separate dai progetti | 3789 | `1.7.1` |
+| **[Nimbus](g-d-app-store-gd-nimbus/)** | File cifrati, chat, chiamate WebRTC, condivisione rapida stile AirDrop e un elenco unico di bacheche personali e condivise | 3789 | `1.7.2` |
 | **[Bot Nuke](g-d-app-store-gd-bot-nuke/)** | Bot Discord per eventi: rinomina e riordina i canali in loop, crea canali all'infinito e ripete messaggi, con dashboard guidata | 4321 | `1.1.0` |
 | **[Beszel](g-d-app-store-gd-beszel/)** | Monitoraggio leggero dei tuoi server: carico, memoria, dischi, container | 8090 | `0.19.0` |
 | **[Beszel Agent](g-d-app-store-gd-beszel-agent/)** | Fa misurare *questo* Umbrel da un Beszel che gira altrove | 8091 | `0.19.0` |
@@ -88,7 +88,7 @@ Il token resta in `/data`, dentro il volume dell'app. Codice e workflow dell'imm
 
 ## Nimbus: file, chat, chiamate e condivisione rapida
 
-Nimbus è uno spazio personale self-hosted con file cifrati a riposo, chat, chiamate WebRTC fino a 4 partecipanti e condivisione rapida in stile AirDrop. Non usa servizi cloud, CDN o telemetria.
+Nimbus è uno spazio personale self-hosted con file cifrati a riposo, chat, chiamate WebRTC fino a 4 partecipanti e condivisione rapida in stile AirDrop. La sezione Bacheca elenca tutte le bacheche insieme: ogni progetto spostato diventa una nuova Bacheca, senza sezioni separate. Non usa servizi cloud, CDN o telemetria.
 
 Al primo avvio crea l'amministratore dal browser. Nimbus ha un'autenticazione multi-utente propria, quindi `app_proxy` non aggiunge il login di Umbrel: puoi creare utenti e inviti separati. Tieni comunque l'app raggiungibile solo tramite Umbrel o una rete fidata.
 
