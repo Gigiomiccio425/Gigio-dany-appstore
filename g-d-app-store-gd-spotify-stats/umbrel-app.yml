@@ -7,7 +7,7 @@ id: g-d-app-store-gd-spotify-stats
 
 category: Media
 name: Spotify Stats
-version: "0.2.0"
+version: "0.5.0"
 tagline: Il tuo storico Spotify, archiviato per sempre
 
 description: >
@@ -91,20 +91,17 @@ defaultPassword: "$APP_PASSWORD"
 deterministicPassword: true
 
 releaseNotes: >
-  Prima versione pubblicata su questo store.
+  Conteggi corretti: niente più ascolti doppi dopo l'import dell'archivio,
+  minuti più vicini al vero, ascolti offline recuperati. I totali possono
+  scendere: prima erano gonfiati.
 
 
-  Rispetto alle installazioni a mano, qui non serve preparare nessun file di
-  configurazione: il server genera da solo le chiavi che gli servono e chiede
-  il resto dal pannello web. Le chiavi restano nel database, quindi
-  sopravvivono agli aggiornamenti dell'immagine — e non vanno mai rigenerate a
-  mano: cambiarle renderebbe illeggibili i token Spotify già salvati e ogni
-  account andrebbe ricollegato.
+  Wrapped a storie animate e classifiche riviste. Serve l'app Android 0.5.0.
 
 
-  Dopo l'installazione: apri l'app, incolla Client ID e Client Secret,
-  poi l'indirizzo HTTPS pubblico da cui la raggiungi. Il pannello mostra
-  l'indirizzo di ritorno esatto da registrare nella dashboard Spotify.
+  Dopo l'aggiornamento ricarica una volta i file dell'archivio Spotify: si
+  recuperano gli ascolti che gli import precedenti avevano perso. Nulla viene
+  duplicato.
 
 submitter: Gigiomiccio425
 submission: https://github.com/Gigiomiccio425/Gigio-dany-appstore
