@@ -41,7 +41,7 @@ services:
     # confrontando la `version` del manifesto, e con un tag mobile l'immagine
     # cambierebbe a ogni riavvio senza che l'app lo dica mai.
     # Per aggiornare: cambia il numero qui e la `version` in umbrel-app.yml.
-    image: ghcr.io/gigiomiccio425/spotify-stats-tracker/backend:0.5.0
+    image: ghcr.io/gigiomiccio425/spotify-stats-tracker/backend:0.6.0
     restart: on-failure
     depends_on:
       - db
@@ -67,6 +67,12 @@ services:
       POLL_INTERVAL_MINUTES: "15"
 
       TZ: ${TZ:-Europe/Rome}
+
+      # Copie di sicurezza degli ascolti: una al giorno, e una prima di ogni
+      # modifica al database.
+      BACKUP_DIR: /backups
+    volumes:
+      - ${APP_DATA_DIR}/data/backups:/backups
 
   db:
     # Variante Debian e non Alpine: su alcuni sistemi l'entrypoint di Alpine

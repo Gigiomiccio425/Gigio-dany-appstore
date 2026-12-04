@@ -7,7 +7,7 @@ id: g-d-app-store-gd-spotify-stats
 
 category: Media
 name: Spotify Stats
-version: "0.5.0"
+version: "0.6.0"
 tagline: Il tuo storico Spotify, archiviato per sempre
 
 description: >
@@ -96,7 +96,11 @@ releaseNotes: >
   scendere: prima erano gonfiati.
 
 
-  Wrapped a storie animate e classifiche riviste. Serve l'app Android 0.5.0.
+  Wrapped a storie animate e classifiche riviste. Serve l'app Android 0.6.0.
+
+
+  Copie di sicurezza: il server salva gli ascolti ogni giorno e prima di ogni
+  modifica al database, e l'app ne tiene una copia sul telefono.
 
 
   Dopo l'aggiornamento ricarica una volta i file dell'archivio Spotify: si
