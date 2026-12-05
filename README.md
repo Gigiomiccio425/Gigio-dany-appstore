@@ -31,7 +31,7 @@ disinstallano come tutte le altre.
 | **[GD AMP](g-d-app-store-gd-amp/)** | Pannello CubeCoders AMP per server di gioco (immagine Docker non ufficiale) | 8080 | `2.7.2-1` |
 | **[GD Magazzino](g-d-app-store-gd-magazzino/)** | Magazzino hardware e centro di comando del server | 8000 | `2.0.1` |
 | **[GD Insta Scheduler](g-d-app-store-gd-insta-scheduler/)** | Programma e pubblica post su Instagram via Graph API | 8757 | `1.0.1` |
-| **[Spotify Stats](g-d-app-store-gd-spotify-stats/)** | Il tuo storico Spotify, archiviato per sempre | 8787 | `0.7.0` |
+| **[Spotify Stats](g-d-app-store-gd-spotify-stats/)** | Il tuo storico Spotify, archiviato per sempre | 8787 | `0.8.0` |
 
 Beszel e Beszel Agent sono due app distinte perché fanno due mestieri opposti: la prima raccoglie
 e mostra, la seconda si limita a farsi misurare. Su una macchina sola servono entrambe; su più
