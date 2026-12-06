@@ -1,0 +1,44 @@
+services:
+  # umbrelOS pubblica l'app attraverso questo. `APP_HOST` è il nome del
+  # container come lo genera compose: <id-app>_<servizio>_1.
+  app_proxy:
+    environment:
+      APP_HOST: g-d-app-store-tactical-radio_relay_1
+      APP_PORT: 3000
+      # Il relay ha già i suoi token: quello admin per la console e uno per
+      # dispositivo sul WebSocket. Il login di umbrelOS davanti non
+      # proteggerebbe nulla in più e romperebbe i telefoni, che si
+      # autenticano con il proprio token e non con una password utente.
+      PROXY_AUTH_ADD: "false"
+
+  relay:
+    # Tag fissato, non `latest`: umbrelOS capisce che c'è un aggiornamento
+    # confrontando la `version` del manifesto, e con un tag mobile l'immagine
+    # cambierebbe a ogni riavvio senza che nessuno lo dica. Per aggiornare si
+    # cambiano insieme il numero qui e la `version` in umbrel-app.yml.
+    image: ghcr.io/gigiomiccio425/tactical-radio-relay:1.0.0
+    restart: on-failure
+    stop_grace_period: 30s
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+    volumes:
+      # Dispositivi, canali, messaggi cifrati, SOS e meta.json con i segreti
+      # del server: disinstallare l'app non deve portarseli via per sbaglio.
+      - ${APP_DATA_DIR}/data:/data
+    environment:
+      PORT: "3000"
+      DATA_DIR: /data
+      SERVER_NAME: ${APP_SERVER_NAME:-Tactical Relay}
+      # Se impostato, finisce nel QR di accoppiamento: serve quando i
+      # telefoni raggiungono il relay da un indirizzo diverso da quello con
+      # cui apri la console (tipicamente l'IP di Tailscale).
+      PUBLIC_BASE_URL: ${PUBLIC_BASE_URL:-}
+      # Vuoto: il relay genera il token al primo avvio e lo scrive in
+      # meta.json, dove resta anche dopo un riavvio.
+      ADMIN_TOKEN: ${ADMIN_TOKEN:-}
+      PAIRING_TTL_MINUTES: ${PAIRING_TTL_MINUTES:-15}
+      TOKEN_TTL_DAYS: ${TOKEN_TTL_DAYS:-90}
+      FCM_SERVICE_ACCOUNT: /data/fcm-service-account.json

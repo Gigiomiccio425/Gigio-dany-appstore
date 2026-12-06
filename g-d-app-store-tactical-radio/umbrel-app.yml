@@ -1,0 +1,68 @@
+manifestVersion: 1
+
+# L'id deve cominciare con quello dello store e la cartella deve chiamarsi
+# esattamente così: è anche il prefisso dei nomi dei container, e quindi di
+# `APP_HOST` dentro il compose.
+id: g-d-app-store-tactical-radio
+
+category: networking
+name: Tactical Radio Relay
+version: "1.0.0"
+tagline: Relay PTT cifrato per la tua squadra
+
+description: >
+  Il lato server dell'app **Tactical Radio** per Android: canali
+  push-to-talk, presenza, posizione, messaggi e SOS, senza servizi cloud di
+  terzi.
+
+
+  Le chiavi dei canali restano sui telefoni. Il relay inoltra solo envelope
+  AES-256-GCM che non è in grado di aprire: audio e messaggi non passano mai
+  in chiaro da qui, e chi amministra il server non legge le conversazioni.
+
+
+  Cosa gestisce:
+
+
+  - canali con un solo talker per volta e priorità per il comandante
+
+  - SOS con posizione, acknowledge e chiusura
+
+  - ultimo fix di posizione e status code della squadra
+
+  - accoppiamento dei dispositivi con QR monouso dalla console `/admin`
+
+
+  Le notifiche push (Firebase) sono opzionali: senza file del service account
+  l'app funziona lo stesso, solo senza avvisi a schermo spento.
+
+developer: Tactical Radio
+website: https://github.com/Gigiomiccio425/tactical-radio
+dependencies: []
+repo: https://github.com/Gigiomiccio425/tactical-radio
+support: https://github.com/Gigiomiccio425/tactical-radio/issues
+
+# La porta che umbrelOS apre e gira ad `app_proxy`; è la stessa su cui il
+# relay ascolta dentro il container.
+port: 3000
+
+icon: https://raw.githubusercontent.com/Gigiomiccio425/tactical-radio/main/umbrel/tactical-radio-relay/icon.svg
+
+gallery: []
+
+path: ""
+defaultUsername: ""
+defaultPassword: ""
+
+releaseNotes: >
+  Prima versione su questo store: relay 1.0.0, l'immagine multi-architettura
+  pubblicata dal workflow del repository, per Umbrel Home (amd64) e umbrelOS
+  su Raspberry Pi (arm64).
+
+
+  Al primo avvio i log dell'app stampano il token admin: serve per aprire
+  `/admin` e generare i QR di accoppiamento dei telefoni. Il token resta
+  anche in `meta.json`, nel volume dell'app.
+
+submitter: Gigiomiccio425
+submission: https://github.com/Gigiomiccio425/Gigio-dany-appstore
