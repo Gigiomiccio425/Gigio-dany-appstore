@@ -7,8 +7,8 @@ id: g-d-app-store-tactical-radio
 
 category: networking
 name: Tactical Radio Relay
-version: "1.0.0"
-tagline: Relay PTT cifrato per la tua squadra
+version: "1.1.0"
+tagline: Relay PTT aperto e multi-operatore per la tua squadra
 
 description: >
   Il lato server dell'app **Tactical Radio** per Android: canali
@@ -16,15 +16,19 @@ description: >
   terzi.
 
 
-  Le chiavi dei canali restano sui telefoni. Il relay inoltra solo envelope
-  AES-256-GCM che non è in grado di aprire: audio e messaggi non passano mai
-  in chiaro da qui, e chi amministra il server non legge le conversazioni.
+  I canali sono aperti: chi è connesso al relay può parlare e scrivere senza
+  chiave. La cifratura AES-256-GCM resta opzionale per i canali riservati: le
+  chiavi restano sui telefoni e il relay non le vede.
 
 
   Cosa gestisce:
 
 
-  - canali con un solo talker per volta e priorità per il comandante
+  - canali aperti, più operatori in trasmissione simultanea e priorità per il
+  comandante
+
+  - roster dei soli operatori online, posizione live e mappe con stili
+  DARK/SATELLITE/TOPO lato app
 
   - SOS con posizione, acknowledge e chiusura
 
@@ -55,14 +59,17 @@ defaultUsername: ""
 defaultPassword: ""
 
 releaseNotes: >
-  Prima versione su questo store: relay 1.0.0, l'immagine multi-architettura
-  pubblicata dal workflow del repository, per Umbrel Home (amd64) e umbrelOS
-  su Raspberry Pi (arm64).
+  Relay 1.1.0: canali aperti senza chiave, PTT simultaneo tra più operatori,
+  audio su altoparlante multimediale, mappe DARK/SATELLITE/TOPO e roster dei
+  soli operatori online. La cifratura AES-256-GCM resta disponibile per i
+  canali riservati.
 
 
-  Al primo avvio i log dell'app stampano il token admin: serve per aprire
-  `/admin` e generare i QR di accoppiamento dei telefoni. Il token resta
-  anche in `meta.json`, nel volume dell'app.
+  L'immagine multi-architettura è pubblicata dal workflow del repository per
+  Umbrel Home (amd64) e umbrelOS su Raspberry Pi (arm64). Al primo avvio i log
+  stampano il token admin: serve per aprire `/admin` e generare i QR di
+  accoppiamento dei telefoni. Il token resta anche in `meta.json`, nel volume
+  dell'app.
 
 submitter: Gigiomiccio425
 submission: https://github.com/Gigiomiccio425/Gigio-dany-appstore
