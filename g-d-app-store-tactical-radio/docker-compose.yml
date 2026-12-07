@@ -16,7 +16,7 @@ services:
     # confrontando la `version` del manifesto, e con un tag mobile l'immagine
     # cambierebbe a ogni riavvio senza che nessuno lo dica. Per aggiornare si
     # cambiano insieme il numero qui e la `version` in umbrel-app.yml.
-    image: ghcr.io/gigiomiccio425/tactical-radio-relay:1.2.0
+    image: ghcr.io/gigiomiccio425/tactical-radio-relay:1.3.0
     restart: on-failure
     stop_grace_period: 30s
     logging:
