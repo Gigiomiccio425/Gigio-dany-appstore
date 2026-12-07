@@ -7,11 +7,11 @@ id: g-d-app-store-tactical-radio
 
 category: networking
 name: Tactical Radio Relay
-version: "1.1.0"
+version: "1.2.0"
 tagline: Relay PTT aperto e multi-operatore per la tua squadra
 
 description: >
-  Il lato server dell'app **Tactical Radio** per Android: canali
+  Il lato server dell'app **Tactical Radio** per Android e iOS: canali
   push-to-talk, presenza, posizione, messaggi e SOS, senza servizi cloud di
   terzi.
 
@@ -59,17 +59,17 @@ defaultUsername: ""
 defaultPassword: ""
 
 releaseNotes: >
-  Relay 1.1.0: canali aperti senza chiave, PTT simultaneo tra più operatori,
-  audio su altoparlante multimediale, mappe DARK/SATELLITE/TOPO e roster dei
-  soli operatori online. La cifratura AES-256-GCM resta disponibile per i
-  canali riservati.
+  Relay 1.2.0: l'app Tactical Radio passa alla grafica da radio da campo, con
+  manopola di sintonia, S-meter a lancetta, PTT a scatto sul canale aperto e
+  nuovi effetti sonori sintetizzati. È disponibile anche la build iOS non
+  firmata.
 
 
-  L'immagine multi-architettura è pubblicata dal workflow del repository per
-  Umbrel Home (amd64) e umbrelOS su Raspberry Pi (arm64). Al primo avvio i log
-  stampano il token admin: serve per aprire `/admin` e generare i QR di
-  accoppiamento dei telefoni. Il token resta anche in `meta.json`, nel volume
-  dell'app.
+  Il relay non cambia: l'immagine 1.2.0 è multi-architettura e viene
+  pubblicata dal workflow del repository per Umbrel Home (amd64) e umbrelOS su
+  Raspberry Pi (arm64). Al primo avvio i log stampano il token admin: serve per
+  aprire `/admin` e generare i QR di accoppiamento dei telefoni. Il token resta
+  anche in `meta.json`, nel volume dell'app.
 
 submitter: Gigiomiccio425
 submission: https://github.com/Gigiomiccio425/Gigio-dany-appstore

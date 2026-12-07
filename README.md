@@ -32,7 +32,7 @@ disinstallano come tutte le altre.
 | **[GD Magazzino](g-d-app-store-gd-magazzino/)** | Magazzino hardware e centro di comando del server | 8000 | `2.0.1` |
 | **[GD Insta Scheduler](g-d-app-store-gd-insta-scheduler/)** | Programma e pubblica post su Instagram via Graph API | 8757 | `1.0.1` |
 | **[Spotify Stats](g-d-app-store-gd-spotify-stats/)** | Il tuo storico Spotify, archiviato per sempre | 8787 | `0.8.0` |
-| **[Tactical Radio Relay](g-d-app-store-tactical-radio/)** | Relay PTT aperto e multi-operatore per la squadra: canali, posizione, messaggi e SOS | 3000 | `1.1.0` |
+| **[Tactical Radio Relay](g-d-app-store-tactical-radio/)** | Relay PTT aperto e multi-operatore per la squadra: canali, posizione, messaggi e SOS | 3000 | `1.2.0` |
 
 Beszel e Beszel Agent sono due app distinte perché fanno due mestieri opposti: la prima raccoglie
 e mostra, la seconda si limita a farsi misurare. Su una macchina sola servono entrambe; su più
@@ -42,7 +42,7 @@ macchine, un Beszel e tanti agent.
 
 ## Tactical Radio Relay: accoppiare i telefoni
 
-Il relay è il lato server dell'app **Tactical Radio** per Android: canali PTT aperti, posizione,
+Il relay è il lato server dell'app **Tactical Radio** per Android e iOS: canali PTT aperti, posizione,
 messaggi e SOS passano di qui. Chi è connesso può parlare senza chiave e più operatori possono
 trasmettere contemporaneamente. Per un canale riservato si genera una chiave: in quel caso audio e
 messaggi viaggiano in envelope AES-256-GCM che il relay non sa aprire.
@@ -52,7 +52,7 @@ messaggi viaggiano in envelope AES-256-GCM che il relay non sa aprire.
 2. Da lì generi un QR di accoppiamento per ogni telefonino: il codice vale 15 minuti e si usa una
    volta sola.
 3. I telefoni raggiungono il relay all'indirizzo di questo Umbrel, anche da fuori casa via Tailscale.
-   L'APK è nelle [release di tactical-radio](https://github.com/Gigiomiccio425/tactical-radio/releases).
+   L'APK e l'IPA non firmata sono nelle [release di tactical-radio](https://github.com/Gigiomiccio425/tactical-radio/releases).
 
 Il relay non conserva le chiavi: se rigeneri la chiave di un canale cifrato, i dispositivi che hanno
 quella vecchia smettono di decifrare finché non ricevono il nuovo invito. I canali senza chiave
