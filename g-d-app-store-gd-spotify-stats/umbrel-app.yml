@@ -7,7 +7,7 @@ id: g-d-app-store-gd-spotify-stats
 
 category: Media
 name: Spotify Stats
-version: "0.8.0"
+version: "0.9.0"
 tagline: Il tuo storico Spotify, archiviato per sempre
 
 description: >
@@ -91,12 +91,12 @@ defaultPassword: "$APP_PASSWORD"
 deterministicPassword: true
 
 releaseNotes: >
-  Resoconti completi per giorni, settimane, mesi e anni: classifiche, grafici e
-  misure precise, tutto condivisibile. Le stesse statistiche sono anche nelle
-  Classifiche.
+  Umori delle sessioni d'ascolto, stimati da generi e abitudini, con un diario
+  a colori. Statistiche per anno e per date scelte, calendario, ritmo della
+  giornata e animazioni nuove.
 
 
-  Serve l'app Android 0.8.0.
+  Serve l'app Android 0.9.0.
 
 submitter: Gigiomiccio425
 submission: https://github.com/Gigiomiccio425/Gigio-dany-appstore
