@@ -1,0 +1,36 @@
+manifestVersion: 1
+id: g-d-app-store-gd-network
+name: GD Network
+tagline: Network Minecraft di Gigio - Velocity, Survival, Minigames e pannello
+icon: https://raw.githubusercontent.com/Gigiomiccio425/Gigio-dany-appstore/main/g-d-app-store-gd-network/icon.svg
+category: gaming
+version: "0.3.0"
+port: 8085
+description: >-
+  Network Minecraft (Java 26.3) come app umbrelOS: proxy Velocity, Hub, Survival
+  (economia, citta dei giocatori, capitale Aurelia e villaggi generati), Minigames
+  (BedWars, SkyWars, Duels con party), MariaDB e pannello di gestione in stile
+  Pterodactyl con console, grafici, file, backup e pianificazioni.
+
+
+  Giocatori: <ip-umbrel>:25570. All'installazione resta acceso solo l'hub:
+  Survival e Minigames si avviano dal pannello (al primo avvio generano mondo,
+  citta e arene, 15-60 minuti). Profilo memoria leggero, ~2,5 GB solo hub, ~5 GB tutto.
+
+
+  Immagini private: prima dell'installazione eseguire una volta sull'Umbrel
+  "sudo docker login ghcr.io" con un token GitHub read:packages.
+developer: Gigiomiccio425
+website: https://github.com/Gigiomiccio425
+submitter: Gigiomiccio425
+submission: https://github.com/Gigiomiccio425/Gigio-dany-appstore
+repo: ""
+support: https://github.com/Gigiomiccio425/Gigio-dany-appstore/issues
+gallery: []
+releaseNotes: >-
+  0.3.0: pannello stile Pterodactyl, standby per Survival/Minigames,
+  accesso MCP con token generato dal pannello (Impostazioni).
+dependencies: []
+path: ""
+defaultUsername: ""
+deterministicPassword: true

@@ -1,0 +1,126 @@
+version: "3.7"
+
+# umbrelOS app: same stack as deploy/docker-compose.yml with the "lite" memory profile.
+# Every container starts; survival and minigames wait in standby until started from the panel.
+# Images are private on GHCR: run once on the Umbrel `sudo docker login ghcr.io` (read:packages).
+
+x-mc: &mc
+  image: ghcr.io/gigiomiccio425/gigios-network-mc:0.3.0
+  restart: on-failure
+  stop_grace_period: 90s
+  depends_on:
+    mariadb:
+      condition: service_healthy
+
+x-mc-env: &mc-env
+  MARIADB_USER: network
+  MARIADB_PASSWORD: ${APP_SEED}
+  FORWARDING_SECRET: ${APP_SEED}
+  DB_HOST: mariadb
+  HEAP_MIN: 256M
+  TZ: Europe/Rome
+
+services:
+  app_proxy:
+    environment:
+      APP_HOST: g-d-app-store-gd-network_panel_1
+      APP_PORT: 8080
+      PROXY_AUTH_ADD: "false"
+
+  mariadb:
+    image: mariadb:11
+    restart: on-failure
+    environment:
+      MARIADB_ROOT_PASSWORD: ${APP_SEED}
+      MARIADB_USER: network
+      MARIADB_PASSWORD: ${APP_SEED}
+      MARIADB_AUTO_UPGRADE: "1"
+      TZ: Europe/Rome
+    command: [--character-set-server=utf8mb4, --collation-server=utf8mb4_unicode_ci,
+              --innodb-buffer-pool-size=128M, --max-connections=100]
+    volumes:
+      - ${APP_DATA_DIR}/data/mariadb:/var/lib/mysql
+      - ${APP_DATA_DIR}/db-init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    labels:
+      net.gigios.role: database
+
+  proxy:
+    <<: *mc
+    environment:
+      <<: *mc-env
+      SERVER: proxy
+      HEAP: 384M
+    ports:
+      - "25570:25565"
+    volumes:
+      - ${APP_DATA_DIR}/data/proxy:/network/proxy
+    mem_limit: 1g
+    labels:
+      net.gigios.server: proxy
+
+  hub:
+    <<: *mc
+    environment:
+      <<: *mc-env
+      SERVER: hub
+      HEAP: 512M
+    volumes:
+      - ${APP_DATA_DIR}/data/servers/hub:/network/servers/hub
+    mem_limit: 1400m
+    labels:
+      net.gigios.server: hub
+
+  survival:
+    <<: *mc
+    environment:
+      <<: *mc-env
+      SERVER: survival
+      HEAP: 2560M
+      AUTOSTART: "false"
+    volumes:
+      - ${APP_DATA_DIR}/data/servers/survival:/network/servers/survival
+    mem_limit: 3800m
+    labels:
+      net.gigios.server: survival
+
+  minigames:
+    <<: *mc
+    environment:
+      <<: *mc-env
+      SERVER: minigames
+      HEAP: 1G
+      AUTOSTART: "false"
+    volumes:
+      - ${APP_DATA_DIR}/data/servers/minigames:/network/servers/minigames
+    mem_limit: 1900m
+    labels:
+      net.gigios.server: minigames
+
+  panel:
+    image: ghcr.io/gigiomiccio425/gigios-network-panel:0.3.0
+    restart: on-failure
+    depends_on:
+      mariadb:
+        condition: service_healthy
+    environment:
+      PANEL_PASSWORD: ${APP_PASSWORD}
+      DB_HOST: mariadb
+      MARIADB_USER: network
+      MARIADB_PASSWORD: ${APP_SEED}
+      COMPOSE_PROJECT: g-d-app-store-gd-network
+      PUBLIC_HOST: ${DEVICE_DOMAIN_NAME}
+      PROXY_PUBLIC_PORT: "25570"
+      TZ: Europe/Rome
+    volumes:
+      # Docker socket: power/console of this app's containers only (password + token protected).
+      - /var/run/docker.sock:/var/run/docker.sock
+      - ${APP_DATA_DIR}/data:/data
+      - ${APP_DATA_DIR}/backups:/backups
+      - ${APP_DATA_DIR}/data/panel:/panel-data
+    labels:
+      net.gigios.role: panel
