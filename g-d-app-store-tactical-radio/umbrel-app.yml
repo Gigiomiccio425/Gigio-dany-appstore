@@ -7,38 +7,16 @@ id: g-d-app-store-tactical-radio
 
 category: networking
 name: Tactical Radio Relay
-version: "1.3.2"
-tagline: Relay PTT aperto e multi-operatore per la tua squadra
+version: "1.6.0"
+tagline: Centrale dispatch 911 self-hosted per la tua squadra
 
-description: >
-  Il lato server dell'app **Tactical Radio** per Android e iOS: canali
-  push-to-talk, presenza, posizione, messaggi e SOS, senza servizi cloud di
-  terzi.
-
-
-  I canali sono aperti: chi è connesso al relay può parlare e scrivere senza
-  chiave. La cifratura AES-256-GCM resta opzionale per i canali riservati: le
-  chiavi restano sui telefoni e il relay non le vede.
-
-
-  Cosa gestisce:
-
-
-  - canali aperti, più operatori in trasmissione simultanea e priorità per il
-  comandante
-
-  - roster dei soli operatori online, posizione live e mappe con stili
-  DARK/SATELLITE/TOPO lato app
-
-  - SOS con posizione, acknowledge e chiusura
-
-  - ultimo fix di posizione e status code della squadra
-
-  - accoppiamento dei dispositivi con QR monouso dalla console `/admin`
-
-
-  Le notifiche push (Firebase) sono opzionali: senza file del service account
-  l'app funziona lo stesso, solo senza avvisi a schermo spento.
+description: >-
+  Relay privato per l'app Tactical Radio e console web di dispatch. Gestisce
+  canali PTT, trasmissioni simultanee, presenza, posizione, messaggi e SOS.
+  Da `/console` la centrale vede la mappa live, apre e assegna chiamate CAD,
+  scrive agli operatori, parla in PTT diretto dal browser e invia broadcast.
+  La cifratura AES-256-GCM resta opzionale per i canali riservati: le chiavi
+  restano sui telefoni e il relay non le vede.
 
 developer: Tactical Radio
 website: https://github.com/Gigiomiccio425/tactical-radio
@@ -58,18 +36,19 @@ path: ""
 defaultUsername: ""
 defaultPassword: ""
 
-releaseNotes: >
-  Relay 1.2.0: l'app Tactical Radio passa alla grafica da radio da campo, con
-  manopola di sintonia, S-meter a lancetta, PTT a scatto sul canale aperto e
-  nuovi effetti sonori sintetizzati. È disponibile anche la build iOS non
-  firmata.
+releaseNotes: >-
+  Il relay diventa un vero centro operativo web. `/console` offre mappa live di
+  unità e chiamate, coda CAD P1-P3 con assegnazione e note, roster con stato e
+  batteria, SOS con presa in carico, chat diretta e PTT dal browser verso ogni
+  operatore, broadcast a tutte le unità e configurazione con QR nella stessa
+  pagina. La postazione si presenta nell'app come CENTRALE.
 
 
-  Il relay non cambia: l'immagine 1.2.0 è multi-architettura e viene
-  pubblicata dal workflow del repository per Umbrel Home (amd64) e umbrelOS su
-  Raspberry Pi (arm64). Al primo avvio i log stampano il token admin: serve per
-  aprire `/admin` e generare i QR di accoppiamento dei telefoni. Il token resta
-  anche in `meta.json`, nel volume dell'app.
+  Nell'app 1.6.0 la scheda Dispatch e la console mobile mostrano le stesse
+  chiamate della centrale web. L'immagine 1.6.0 è multi-architettura per
+  Umbrel Home (amd64) e umbrelOS su Raspberry Pi (arm64). Al primo avvio i log
+  stampano il token admin: serve per aprire `/console` e creare operatori,
+  canali e QR. Il token resta anche in `meta.json`, nel volume dell'app.
 
 submitter: Gigiomiccio425
 submission: https://github.com/Gigiomiccio425/Gigio-dany-appstore

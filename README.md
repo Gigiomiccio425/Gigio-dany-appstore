@@ -32,7 +32,7 @@ disinstallano come tutte le altre.
 | **[GD Magazzino](g-d-app-store-gd-magazzino/)** | Magazzino hardware e centro di comando del server | 8000 | `2.0.1` |
 | **[GD Insta Scheduler](g-d-app-store-gd-insta-scheduler/)** | Programma e pubblica post su Instagram via Graph API | 8757 | `1.0.1` |
 | **[Spotify Stats](g-d-app-store-gd-spotify-stats/)** | Il tuo storico Spotify, archiviato per sempre | 8787 | `0.9.0` |
-| **[Tactical Radio Relay](g-d-app-store-tactical-radio/)** | Relay PTT aperto e multi-operatore per la squadra: canali, posizione, messaggi e SOS | 3000 | `1.2.0` |
+| **[Tactical Radio Relay](g-d-app-store-tactical-radio/)** | Centrale dispatch self-hosted: relay PTT, mappa live, CAD, SOS e chat | 3000 | `1.6.0` |
 
 Beszel e Beszel Agent sono due app distinte perché fanno due mestieri opposti: la prima raccoglie
 e mostra, la seconda si limita a farsi misurare. Su una macchina sola servono entrambe; su più
@@ -40,23 +40,30 @@ macchine, un Beszel e tanti agent.
 
 ---
 
-## Tactical Radio Relay: accoppiare i telefoni
+## Tactical Radio Relay: centrale e telefoni
 
-Il relay è il lato server dell'app **Tactical Radio** per Android e iOS: canali PTT aperti, posizione,
-messaggi e SOS passano di qui. Chi è connesso può parlare senza chiave e più operatori possono
+Il relay è il lato server dell'app **Tactical Radio** per Android e iOS e la centrale web della
+squadra. Da `/console` gestisci operatori, canali e dispositivi, vedi mappa e chiamate, prendi in
+carico gli SOS e parli in chat o PTT con ogni unità. La stessa postazione compare nell'app come
+**CENTRALE**.
+
+I canali PTT sono aperti: chi è connesso può parlare senza chiave e più operatori possono
 trasmettere contemporaneamente. Per un canale riservato si genera una chiave: in quel caso audio e
 messaggi viaggiano in envelope AES-256-GCM che il relay non sa aprire.
 
-1. Installa l'app e aprila: la console admin è su `/admin`. Il token per entrarci viene stampato nei
-   log dell'app al primo avvio e resta in `meta.json`, nel volume dell'app.
-2. Da lì generi un QR di accoppiamento per ogni telefonino: il codice vale 15 minuti e si usa una
-   volta sola.
-3. I telefoni raggiungono il relay all'indirizzo di questo Umbrel, anche da fuori casa via Tailscale.
+1. Apri `/console` (anche `/` reindirizza lì). Il token per entrarci viene stampato nei log dell'app
+   al primo avvio e resta in `meta.json`, nel volume dell'app.
+2. Crea un operatore, scegli i suoi canali e genera un QR per ogni dispositivo: il codice vale 15
+   minuti e si usa una volta sola. Puoi aggiungere più telefoni allo stesso operatore.
+3. Dalla centrale vedi la mappa live, apri e assegni chiamate CAD P1-P3, scrivi agli operatori,
+   parli in PTT diretto dal browser e invii un broadcast a tutte le unità.
+4. I telefoni raggiungono il relay all'indirizzo di questo Umbrel, anche da fuori casa via Tailscale.
    L'APK e l'IPA non firmata sono nelle [release di tactical-radio](https://github.com/Gigiomiccio425/tactical-radio/releases).
 
-Il relay non conserva le chiavi: se rigeneri la chiave di un canale cifrato, i dispositivi che hanno
-quella vecchia smettono di decifrare finché non ricevono il nuovo invito. I canali senza chiave
-restano aperti a chiunque sia connesso al relay.
+Il PTT dal browser richiede HTTPS e il permesso del microfono. Il relay non conserva le chiavi: se
+rigeneri la chiave di un canale cifrato, i dispositivi che hanno quella vecchia smettono di
+decifrare finché non ricevono il nuovo invito. I canali senza chiave restano aperti a chiunque sia
+connesso al relay.
 
 ---
 
