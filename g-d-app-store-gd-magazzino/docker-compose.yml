@@ -8,9 +8,12 @@ services:
       APP_PORT: 8000
       # Login Umbrel obbligatorio: dalla v2 l'app non ha una password propria.
       PROXY_AUTH_ADD: "true"
+      # Connettore Claude (MCP + OAuth) e link foto: raggiungibili senza login di Umbrel,
+      # protetti dal loro OAuth/token. Pubblicarli con Cloudflare Tunnel solo su questi percorsi.
+      PROXY_AUTH_WHITELIST: "/mcp,/mcp/*,/oauth/*,/.well-known/*,/u/*"
 
   magazzino:
-    image: ghcr.io/gigiomiccio425/magazzino-zimaos:2.6.0
+    image: ghcr.io/gigiomiccio425/magazzino-zimaos:2.7.1
 
     restart: on-failure
 
