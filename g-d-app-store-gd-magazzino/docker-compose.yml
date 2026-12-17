@@ -13,7 +13,7 @@ services:
       PROXY_AUTH_WHITELIST: "/mcp,/mcp/*,/oauth/*,/.well-known/*,/u/*"
 
   magazzino:
-    image: ghcr.io/gigiomiccio425/magazzino-zimaos:2.7.1
+    image: ghcr.io/gigiomiccio425/magazzino-zimaos:2.8.0
 
     restart: on-failure
 

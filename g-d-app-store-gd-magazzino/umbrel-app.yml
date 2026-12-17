@@ -4,7 +4,7 @@ name: GD Magazzino
 tagline: Magazzino hardware e centro di comando del server
 icon: https://gigiomiccio.it/magazzino/icon.png
 category: Utilities
-version: "2.7.1"
+version: "2.8.0"
 port: 8000
 
 description: >-
@@ -25,11 +25,11 @@ gallery:
   - https://i.imgur.com/yyVG0Jb.jpeg
 
 releaseNotes: >-
-  Versione 2.7.0: connettore MCP per Claude. Da claude.ai, Claude Desktop o
-  Claude Code puoi cercare, aggiungere e modificare pezzi, allegare foto e
-  scrivere changelog e incidenti del server. Accesso OAuth firmato
-  dall'operatore, revocabile dalla pagina Claude. Solo /mcp, /oauth, /u e
-  /.well-known restano fuori dal login di Umbrel.
+  Versione 2.8.0: foto principale per ogni componente, da galleria o
+  fotocamera, in scheda e nell'elenco, scelta tra le foto allegate. Anche
+  Claude (MCP) può allegarla, cambiarla e vederla. Include il connettore MCP
+  per Claude della 2.7 (OAuth firmato dall'operatore; solo /mcp, /oauth, /u e
+  /.well-known restano fuori dal login di Umbrel).
 
 dependencies: []
 
