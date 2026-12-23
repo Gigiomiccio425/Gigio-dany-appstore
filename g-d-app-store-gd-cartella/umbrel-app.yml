@@ -35,7 +35,7 @@ dependencies: []
 repo: https://github.com/Gigiomiccio425/Gigio-dany-appstore
 support: https://github.com/Gigiomiccio425/Gigio-dany-appstore/issues
 port: 8420
-icon: https://raw.githubusercontent.com/Gigiomiccio425/Gigio-dany-appstore/main/g-d-app-store-gd-cartella/icon.png
+icon: https://raw.githubusercontent.com/Gigiomiccio425/Gigio-dany-appstore/master/g-d-app-store-gd-cartella/icon.png
 gallery: []
 path: ""
 defaultUsername: ""
