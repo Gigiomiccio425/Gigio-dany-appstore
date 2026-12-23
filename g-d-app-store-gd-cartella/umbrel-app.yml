@@ -1,0 +1,45 @@
+manifestVersion: 2.0
+id: g-d-app-store-gd-cartella
+storage:
+  dataRoot: data
+environment:
+  - name: APP_ORIGIN
+    services:
+      - app
+    note: >-
+      Obbligatorio. L'indirizzo https pubblico della cartella, senza niente dopo
+      il dominio, per esempio https://cartella.example.it. È quello creato nel
+      Cloudflare Tunnel, che deve puntare alla porta 8420 di questo Umbrel. Le
+      passkey valgono solo per questo indirizzo: scegline uno definitivo.
+category: files
+name: Cartella clinica
+version: "1.0.0"
+tagline: I documenti di salute di una persona cara, in ordine e al sicuro
+description: >-
+  Visite, esami con grafici, terapie, allergie, vaccini, contatti di emergenza
+  e referti di una persona, condivisi con la famiglia. Ogni familiare entra con
+  la propria passkey e vede o modifica secondo il proprio ruolo. Ogni modifica
+  resta nella cronologia e niente si elimina per sbaglio.
+
+
+  Dati e referti sono cifrati sul disco. Il backup parte da solo ogni giorno e
+  ogni settimana, in un contenitore separato e senza rete. Calendario con
+  promemoria sul telefono, scheda per il medico in PDF, importazione da Excel e
+  collegamento facoltativo a un'IA tramite MCP, con approvazione delle
+  modifiche.
+releaseNotes: >-
+  Prima versione.
+developer: Gigio & Dany
+website: https://github.com/Gigiomiccio425/Gigio-dany-appstore
+dependencies: []
+repo: https://github.com/Gigiomiccio425/Gigio-dany-appstore
+support: https://github.com/Gigiomiccio425/Gigio-dany-appstore/issues
+port: 8420
+icon: https://raw.githubusercontent.com/Gigiomiccio425/Gigio-dany-appstore/main/g-d-app-store-gd-cartella/icon.png
+gallery: []
+path: ""
+defaultUsername: ""
+deterministicPassword: true
+requiresHttps: true
+submitter: Gigiomiccio425
+submission: https://github.com/Gigiomiccio425/Gigio-dany-appstore

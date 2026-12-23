@@ -2,7 +2,7 @@
 
 # Gigio &amp; Dany — Community App Store
 
-Dieci app per [umbrelOS](https://umbrel.com), installabili in due clic.
+Undici app per [umbrelOS](https://umbrel.com), installabili in due clic.
 
 </div>
 
@@ -33,6 +33,7 @@ disinstallano come tutte le altre.
 | **[GD Insta Scheduler](g-d-app-store-gd-insta-scheduler/)** | Programma e pubblica post su Instagram via Graph API | 8757 | `1.0.1` |
 | **[Spotify Stats](g-d-app-store-gd-spotify-stats/)** | Il tuo storico Spotify, archiviato per sempre | 8787 | `0.9.0` |
 | **[Tactical Radio Relay](g-d-app-store-tactical-radio/)** | Centrale dispatch self-hosted: relay PTT, mappa live, CAD, SOS e chat | 3000 | `1.6.0` |
+| **[Cartella clinica](g-d-app-store-gd-cartella/)** | Cartella clinica di un familiare, cifrata e condivisa con la famiglia: referti, esami, terapie, calendario, backup automatici e MCP | 8420 | `1.0.0` |
 
 Beszel e Beszel Agent sono due app distinte perché fanno due mestieri opposti: la prima raccoglie
 e mostra, la seconda si limita a farsi misurare. Su una macchina sola servono entrambe; su più

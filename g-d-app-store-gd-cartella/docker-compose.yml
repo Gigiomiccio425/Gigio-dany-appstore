@@ -1,0 +1,81 @@
+services:
+  app_proxy:
+    environment:
+      APP_HOST: g-d-app-store-gd-cartella_app_1
+      APP_PORT: 8000
+      # L'app ha i suoi accessi personali con passkey. Quello unico di Umbrel impedirebbe ai familiari di entrare.
+      PROXY_AUTH_ADD: "false"
+
+  # Le cartelle nascono di root; l'app gira come utente 1000.
+  prepara:
+    image: alpine:3@sha256:deacde40308b959536d03736c06b3d40e090189155a25fe244ec5c606cf9dc2e
+    restart: "no"
+    network_mode: none
+    command:
+      - sh
+      - -c
+      - "mkdir -p /data /backups && chown 1000:1000 /data /backups && chmod 700 /data /backups"
+    volumes:
+      - ${APP_DATA_DIR}/data/cartella:/data
+      - ${APP_DATA_DIR}/data/backups:/backups
+
+  app:
+    image: ghcr.io/gigiomiccio425/cartella-clinica:1.0.0@sha256:98cafad2f25460cdc010181bcec9da316e98034979039831f8b566cbe4067459
+    restart: unless-stopped
+    stop_grace_period: 30s
+    user: "1000:1000"
+    read_only: true
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    tmpfs:
+      - /tmp:size=384m,mode=1777,noexec,nosuid,nodev
+    environment:
+      APP_SECRET: ${APP_CARTELLA_SECRET}
+      SETUP_PASSWORD: ${APP_PASSWORD}
+      # Da impostare in umbrelOS: Impostazioni > App > Cartella clinica > Variabili d'ambiente.
+      APP_ORIGIN: ${APP_ORIGIN:-}
+    volumes:
+      - ${APP_DATA_DIR}/data/cartella:/data
+      # Sola lettura: chi trovasse un difetto nell'app non potrebbe cancellare le copie.
+      - ${APP_DATA_DIR}/data/backups:/backups:ro
+    depends_on:
+      prepara:
+        condition: service_completed_successfully
+    pids_limit: 200
+    mem_limit: 1g
+    cpus: "2.0"
+
+  backup:
+    image: ghcr.io/gigiomiccio425/cartella-clinica:1.0.0@sha256:98cafad2f25460cdc010181bcec9da316e98034979039831f8b566cbe4067459
+    command: ["python", "-m", "app.backup_service"]
+    restart: unless-stopped
+    user: "1000:1000"
+    read_only: true
+    network_mode: none
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    tmpfs:
+      - /tmp:size=512m,mode=1777,noexec,nosuid,nodev
+    environment:
+      APP_SECRET: ${APP_CARTELLA_SECRET}
+    volumes:
+      - ${APP_DATA_DIR}/data/cartella:/data:ro
+      - ${APP_DATA_DIR}/data/backups:/backups
+    depends_on:
+      prepara:
+        condition: service_completed_successfully
+    # Il servizio aggiorna stato.json ogni 15 secondi: se resta fermo da 10 minuti, qualcosa non va.
+    healthcheck:
+      test: ["CMD", "python", "-c", "import os,sys,time; sys.exit(time.time() - os.path.getmtime('/backups/stato.json') > 600)"]
+      interval: 30s
+      timeout: 5s
+      start_period: 90s
+      start_interval: 5s
+      retries: 3
+    pids_limit: 50
+    mem_limit: 768m
+    cpus: "1.0"
