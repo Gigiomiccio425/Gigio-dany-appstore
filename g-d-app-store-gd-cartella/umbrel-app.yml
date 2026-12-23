@@ -13,7 +13,7 @@ environment:
       passkey valgono solo per questo indirizzo: scegline uno definitivo.
 category: files
 name: Cartella clinica
-version: "1.0.0"
+version: "1.0.1"
 tagline: I documenti di salute di una persona cara, in ordine e al sicuro
 description: >-
   Visite, esami con grafici, terapie, allergie, vaccini, contatti di emergenza
@@ -28,7 +28,8 @@ description: >-
   collegamento facoltativo a un'IA tramite MCP, con approvazione delle
   modifiche.
 releaseNotes: >-
-  Prima versione.
+  Le visite in http passano sempre a https: nessuna password può viaggiare in
+  chiaro.
 developer: Gigio & Dany
 website: https://github.com/Gigiomiccio425/Gigio-dany-appstore
 dependencies: []

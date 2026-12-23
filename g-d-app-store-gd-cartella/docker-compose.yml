@@ -20,7 +20,7 @@ services:
       - ${APP_DATA_DIR}/data/backups:/backups
 
   app:
-    image: ghcr.io/gigiomiccio425/cartella-clinica:1.0.0@sha256:98cafad2f25460cdc010181bcec9da316e98034979039831f8b566cbe4067459
+    image: ghcr.io/gigiomiccio425/cartella-clinica:1.0.1@sha256:39e822240be917f326acc50cecd8ca76251b5956bde75116cd1a47bacd9db9fe
     restart: unless-stopped
     stop_grace_period: 30s
     user: "1000:1000"
@@ -48,7 +48,7 @@ services:
     cpus: "2.0"
 
   backup:
-    image: ghcr.io/gigiomiccio425/cartella-clinica:1.0.0@sha256:98cafad2f25460cdc010181bcec9da316e98034979039831f8b566cbe4067459
+    image: ghcr.io/gigiomiccio425/cartella-clinica:1.0.1@sha256:39e822240be917f326acc50cecd8ca76251b5956bde75116cd1a47bacd9db9fe
     command: ["python", "-m", "app.backup_service"]
     restart: unless-stopped
     user: "1000:1000"
