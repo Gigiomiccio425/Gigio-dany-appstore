@@ -13,7 +13,7 @@ environment:
       passkey valgono solo per questo indirizzo: scegline uno definitivo.
 category: files
 name: Cartella clinica
-version: "1.2.0"
+version: "1.3.0"
 tagline: I documenti di salute della famiglia, in ordine e al sicuro
 description: >-
   Visite, esami con grafici, terapie, allergie, vaccini, contatti di emergenza
@@ -26,14 +26,14 @@ description: >-
   Dati e referti sono cifrati sul disco. Il backup parte da solo ogni giorno e
   ogni settimana, in un contenitore separato e senza rete. Calendario con
   promemoria sul telefono, scheda per il medico in PDF, importazione da Excel e
-  collegamento facoltativo a un'IA tramite MCP, con approvazione delle
-  modifiche.
+  collegamento facoltativo a un'IA tramite MCP: scegli tu se può fare tutto o se
+  deve chiedere conferma.
 releaseNotes: >-
-  Più cartelle cliniche, una per persona: gli amministratori le vedono tutte,
-  gli altri solo quelle assegnate. Nuova pagina Cartella del paziente con tutti
-  i dati anagrafici. Pulsanti più chiari in ogni pagina, anche per tornare
-  indietro. I dati già presenti restano al loro posto; prima di aggiornare
-  conviene fare un backup.
+  Un'IA collegata tramite MCP ora può fare tutto sulle cartelle: dati personali,
+  aggiunte, modifiche, eliminazioni, referti e cartelle nuove. Lo decide un
+  amministratore per ogni collegamento. Le IA già collegate continuano a
+  chiedere conferma: il permesso completo si dà da Impostazioni, Intelligenza
+  artificiale.
 developer: Gigio & Dany
 website: https://github.com/Gigiomiccio425/Gigio-dany-appstore
 dependencies: []
